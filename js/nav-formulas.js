@@ -8,7 +8,7 @@
   if(links.querySelector('a[href="formulas.html"]')) return;
   // 创建链接
   var a=document.createElement('a');
-  a.href='formulas.html';
+  a.href=(links.querySelector('a').getAttribute('href').startsWith('../')?'../':'')+'formulas.html';
   a.textContent='公式速查';
   if(document.body.dataset.page==='formulas') a.classList.add('active');
   links.appendChild(a);

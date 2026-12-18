@@ -15,15 +15,15 @@
 .fp-stats b{color:var(--primary)}
 
 /* 学科导航 */
-.subject-nav{position:sticky;top:56px;z-index:40;background:rgba(14,23,41,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0}
-.subject-nav-inner{display:flex;align-items:center;gap:6px;max-width:1160px;margin:0 auto;padding:0 20px;flex-wrap:wrap}
+.subject-nav{position:sticky;top:var(--nav-height,84px);z-index:40;background:rgba(14,23,41,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0}
+.subject-nav-inner{display:flex;align-items:center;gap:6px;max-width:1160px;margin:0 auto;padding:0 var(--page-pad-x);overflow-x:auto;scrollbar-width:thin}
 .nav-link{background:var(--bg-card);border:1px solid var(--line);color:var(--muted);padding:5px 12px;border-radius:999px;cursor:pointer;font-size:12px;font-weight:600;white-space:nowrap;text-decoration:none;transition:color .2s,border-color .2s}
 .nav-link:hover{color:var(--primary);border-color:var(--primary)}
-.search-box{flex:1;min-width:120px;background:var(--bg-card);border:1px solid var(--line);color:var(--text);padding:7px 12px;border-radius:8px;font-size:14px}
+.search-box{order:-1;flex:1;min-width:120px;background:var(--bg-card);border:1px solid var(--line);color:var(--text);padding:7px 12px;border-radius:8px;font-size:14px}
 .search-box::placeholder{color:var(--muted)}
 
 /* 学科区块 */
-.subject-section{margin-bottom:32px;scroll-margin-top:120px}
+.subject-section{margin-bottom:32px;scroll-margin-top:60px}
 .subject-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .subject-header h2{font-size:18px;font-weight:700}
 .subject-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
@@ -65,7 +65,7 @@
 }
 
 /* 物理常数附录表 */
-.const-section{background:var(--bg-soft);padding:32px 0 48px;scroll-margin-top:120px}
+.const-section{background:var(--bg-soft);padding:32px 0 48px;scroll-margin-top:60px}
 .const-section h2{font-size:20px;margin-bottom:6px}
 .const-section .lead{font-size:13px;margin-bottom:16px}
 .const-table{width:100%;border-collapse:collapse;font-size:13px;background:var(--bg-card);border-radius:10px;overflow:hidden}
@@ -661,5 +661,10 @@ render();
 
   <script src="js/nav-formulas.js"></script>
   <script src="js/nav-calc.js"></script>
+<script>
+  new ResizeObserver(([entry]) => {
+    document.documentElement.style.setProperty("--nav-height", entry.target.offsetHeight + "px");
+  }).observe(document.querySelector(".nav"));
+</script>
 </body>
 </html>

@@ -56,7 +56,7 @@ textarea{background:#0e1729;color:#fff;border:1px solid #2a3c66;border-radius:8p
 
     <div class="panel">
       <div class="flex" style="justify-content:space-between;gap:16px;flex-wrap:wrap">
-        <div style="flex:1;min-width:300px">
+        <div style="flex:1;min-width:min(300px,100%)">
           <h3 style="margin-bottom:6px">📥 导入分享文本（其它设备或考生发来的 JSON）</h3>
           <p style="color:#8ea0c6;font-size:13px;margin:4px 0 8px">粘贴其他考生/自己另一台设备导出的 ee-share 文本，点击导入后该笔记会出现在你的"学习笔记"中。</p>
           <textarea id="import-txt" placeholder='{"type":"ee-share","v":1,"data":{"title":"...","content":"...","tags":["..."]},...}'></textarea>
@@ -67,7 +67,7 @@ textarea{background:#0e1729;color:#fff;border:1px solid #2a3c66;border-radius:8p
           </div>
         </div>
 
-        <div style="flex:1;min-width:300px">
+        <div style="flex:1;min-width:min(300px,100%)">
           <h3 style="margin-bottom:6px">📤 发布你自己的笔记到学友分享</h3>
           <p style="color:#8ea0c6;font-size:13px;margin:4px 0 8px">到"学习笔记"页面，每条笔记下方有"📤 发布到学友分享"按钮。每次发布后会生成一条 shareId，显示在下面的列表中。</p>
           <p style="color:#cbd5f0;font-size:13px">📘 <b>推荐分享：</b>每科章节的"易混淆点"、计算器快捷键、潮流/短路的标准步骤卡、计数器模M四种方法、运放7类公式卡片。优质笔记会持续获得同浏览器的"点赞"累计，你自己的笔记可在右下角一键删除。</p>

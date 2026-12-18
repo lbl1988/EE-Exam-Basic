@@ -37,13 +37,18 @@
   S.highlightNav=function(){
     var p=S.page;
     S.$$('.nav-links a').forEach(function(a){
-      var href=a.getAttribute('href')||'';
+      var href=a.pathname.split('/').pop();
       var match=false;
       if(p==='index'&&(href==='index.html'||href==='./'||href==='/'))match=true;
       else if(p==='circuit'||p==='analog'||p==='digital'||p==='machines'||p==='power')
         match=href==='basic.html';
-      else if(href===p+'.html')match=true;
+      else if(href===(p==='calc'?'calc-cheatsheet':p)+'.html')match=true;
       a.classList.toggle('active',match);
+      if(match){
+        a.setAttribute('aria-current','page');
+        var strip=a.parentElement;
+        strip.scrollLeft=a.offsetLeft-(strip.clientWidth-a.offsetWidth)/2;
+      }
     });
   };
 
@@ -66,8 +71,6 @@
     /* 分两部分：公共基础10科 / 专业基础5科 */
     var partCommon=document.getElementById('common-cards')||null;
     var partProf=document.getElementById('professional-cards')||null;
-    if(partCommon) partCommon.innerHTML='';
-    if(partProf) partProf.innerHTML='';
     function kpToBadges(kps){
       return kps.map(function(k){
         var c='kp-tag '+(k.freq==='high'?'high':k.freq==='mid'?'mid':'low');
@@ -99,7 +102,7 @@
           var ct=sec.calcTip? '<span>🧮 '+sec.calcTip+'</span>':'';
           var freqTag=''; (sec.kps||[]).forEach(function(k){freqTag+='<span class="kp-tag '+(k.freq==='high'?'high':k.freq==='mid'?'mid':'low')+'">'+k.text+'</span>'});
           var typQs=(sec.typicalQ||[]).map(function(q){return '📝 '+q.year+' 题'+q.q+': <span style="color:#a5b4fc">'+q.topic+'</span> '+ (q.formula?'<br>公式: <code style="color:#fde68a;font-size:12px">'+q.formula+'</code>':'')}).join('<br>');
-          var mis=sec.easyMistakes.length? ('⚠️ 易错点：'+sec.easyMistakes.map(function(m){return '<span class="kp-tag high">'+m+'</span>'}).join('')):'';
+          var mis=sec.easyMistakes && sec.easyMistakes.length? ('⚠️ 易错点：'+sec.easyMistakes.map(function(m){return '<span class="kp-tag high">'+m+'</span>'}).join('')):'';
           return '<div class="section-block">'
             +'<div class="section-title"><span class="section-num">'+ch.idx+'.'+sec.idx+'</span>'+sec.name+vlink+'</div>'
             +'<div style="margin:6px 0">'+freqTag+'</div>'
@@ -117,8 +120,8 @@
       return '<div class="card subject-card '+color+'">'+header+chapters+'</div>';
     }
     /* 公共基础每科精简：只展开前2章，章头折叠 */
-    if(partCommon) base.common.forEach(function(s){partCommon.insertAdjacentHTML('beforeend',card(s,false))});
-    if(partProf) base.professional.forEach(function(s){partProf.insertAdjacentHTML('beforeend',card(s,true))});
+    if(partCommon) partCommon.innerHTML=base.common.map(function(s){return card(s,false)}).join('');
+    if(partProf) partProf.innerHTML=base.professional.map(function(s){return card(s,true)}).join('');
     S.onDirChange=function(){S.renderBasicCards()};
   };
 
@@ -174,7 +177,7 @@
         + '<p style="color:#8ea0c6">'+subjectObj[dir==='powerDistribution'?'pdQuestions':'ptQuestions']+'</p>';}
       info += '<p style="color:#cbd5f0">当前合集：<span class="badge bili">BV '+colObj.bvid+'</span> '+colObj.label+' · '+colObj.duration+' · 总P数 '+colObj.totalPages+'</p>';
       if(colObj.chapters){
-        info += '<div style="margin-top:8px"><p style="color:#fff;font-weight:600;margin-bottom:4px">章节结构：</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px">';
+        info += '<div style="margin-top:8px"><p style="color:#fff;font-weight:600;margin-bottom:4px">章节结构：</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:8px">';
         colObj.chapters.forEach(function(ch){
           info += '<div style="background:#0e1729;padding:8px 10px;border-radius:6px;border:1px solid #2a3c66"><b style="color:#93c5fd">第'+ch.idx+'章 '+ch.name+'</b><br>'
           + '<span style="color:#8ea0c6;font-size:12px">'+(ch.lectures||'')+' · P'+ch.pages[0]+'~'+ch.pages[1]+' · 考频 '+(ch.weight||'')+'</span></div>';

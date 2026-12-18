@@ -8,7 +8,7 @@
   if(links.querySelector('a[href="calc-cheatsheet.html"]')) return;
   // 创建链接
   var a=document.createElement('a');
-  a.href='calc-cheatsheet.html';
+  a.href=(links.querySelector('a').getAttribute('href').startsWith('../')?'../':'')+'calc-cheatsheet.html';
   a.textContent='计算器速查';
   if(document.body.dataset.page==='calc') a.classList.add('active');
   links.appendChild(a);

@@ -236,10 +236,46 @@ h2{font-size:22px;margin-bottom:var(--space-2)}
 /* ===================== 响应式 ===================== */
 @media(max-width:768px){
   .hero h1{font-size:22px}
-  /* 导航：brand 在上，user-area 右，links 整行横滑 */
-  .nav-inner{padding:var(--space-3) var(--page-pad-x)}
-  .nav-links{width:100%;order:3;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
-  .user-area{order:2}
   /* 统计卡片移动端强制两列，避免单列过高 */
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* 导航独立横滑，锚点预留吸顶栏高度 */
+html{scroll-padding-top:var(--nav-height,76px)}
+.nav-inner{flex-wrap:nowrap;gap:12px}
+.nav-links{position:relative;min-width:0;overflow-x:auto;flex-wrap:nowrap;gap:4px;scrollbar-width:thin}
+.nav-links a,.user-area button{flex:none;white-space:nowrap}
+.nav-links a{padding:8px}
+.brand,.user-area{flex:none}
+.user-area{max-width:32%;flex-wrap:wrap;justify-content:flex-end}
+.user-area span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.video-layout>*,.grid>*{min-width:0}
+.subject-title,.section-title,.dir-switch{flex-wrap:wrap}
+.subject-card,.playlist{overflow-wrap:anywhere}
+.table-scroll{overflow-x:auto}
+.table-scroll table{min-width:560px}
+:focus-visible{outline:2px solid var(--primary-glow);outline-offset:2px}
+.nav-links a:focus-visible{outline-offset:-2px}
+@media(max-width:1199px){
+  html{scroll-padding-top:var(--nav-height,110px)}
+  .nav-inner{flex-wrap:wrap;gap:6px;padding-block:8px 4px}
+  .nav-links{width:100%;order:3}
+  .user-area{max-width:50%}
+}
+@media(max-width:600px){
+  :root{--page-pad-x:14px;--card-pad:14px;--grid-gap:12px}
+  .brand{font-size:14px;gap:5px}
+  .user-area button{padding:7px}
+  .hero{padding:16px 0 20px}
+  .hero p.lead{font-size:14px}
+  .dir-switch{gap:6px;padding:0 0 12px}
+  .dir-switch button{padding:7px 9px}
+  .chapter summary{display:grid;grid-template-columns:1fr auto;gap:4px}
+  .chapter summary::after{grid-column:2;grid-row:1}
+  .chapter-meta{grid-column:1/-1}
+}
+@media(max-width:355px){
+  .brand{font-size:12px}
+  .brand::before{width:22px;height:22px}
+  .dir-switch button{padding-inline:6px}
 }
